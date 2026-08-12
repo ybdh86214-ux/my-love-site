@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>إلى أميرتي 🩷</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #a64283 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #6040a0 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #160918,
+            #35102f,
+            #180b29
+        );
+
+    transition:
+        background 3s ease;
+}
+
+
+/* =========================
+   النجوم
+========================= */
+
+.stars {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.8) 1px,
+            transparent 1px
+        ),
+
+        radial-gradient(
+            circle,
+            rgba(255,182,210,.6) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        80px 80px,
+        130px 130px;
+
+    opacity: .35;
+
+    animation:
+        starsMove 18s linear infinite;
+
+    transition:
+        opacity 3s ease;
+}
+
+
+@keyframes starsMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+
+/* =========================
+   القلوب
+========================= */
+
+.heart {
+
+    position: fixed;
+
+    bottom: -60px;
+
+    font-size: 22px;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    z-index: 1;
+
+    animation:
+        floatHeart 10s linear infinite;
+
+    transition:
+        opacity 3s ease;
+}
+
+
+.heart:nth-child(2) {
+    left: 8%;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(3) {
+    left: 25%;
+    animation-delay: 5s;
+}
+
+.heart:nth-child(4) {
+    left: 48%;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(5) {
+    left: 70%;
+    animation-delay: 7s;
+}
+
+.heart:nth-child(6) {
+    left: 90%;
+    animation-delay: 4s;
+}
+
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .7;
+    }
+
+    80% {
+        opacity: .4;
+    }
+
+    100% {
+
+        transform:
+            translateY(-115vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   البداية
+========================= */
+
+#welcome {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    position: relative;
+
+    z-index: 5;
+
+    transition: 1s ease;
+}
+
+
+.welcome-box {
+
+    max-width: 550px;
+
+    animation:
+        welcomeAppear 2s ease;
+}
+
+
+@keyframes welcomeAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(40px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+.main-heart {
+
+    font-size: 75px;
+
+    filter:
+        drop-shadow(
+            0 0 25px #ff72b5
+        );
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.13);
+    }
+}
+
+
+.welcome-box h1 {
+
+    font-size: 34px;
+
+    margin:
+        20px 0 12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffb6d9,
+            #d9a7ff,
+            #ffb6d9
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.welcome-box p {
+
+    color: #f2c8e2;
+
+    font-size: 18px;
+
+    line-height: 1.9;
+}
+
+
+.open-button {
+
+    margin-top: 30px;
+
+    padding:
+        17px 42px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d95791,
+            #7445b5
+        );
+
+    box-shadow:
+        0 10px 35px
+        rgba(208,79,151,.4);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.open-button:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+}
+
+
+/* =========================
+   الرسالة
+========================= */
+
+#letter {
+
+    display: none;
+
+    min-height: 100vh;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding:
+        30px 18px;
+
+    position: relative;
+
+    z-index: 5;
+
+    opacity: 0;
+
+    transition:
+        opacity 1.5s ease;
+}
+
+
+.card {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    padding:
+        50px 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.045)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    border-radius: 35px;
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.5);
+
+    text-align: center;
+}
+
+
+.small-heart {
+
+    font-size: 42px;
+
+    filter:
+        drop-shadow(
+            0 0 15px #ff75ad
+        );
+}
+
+
+.card h2 {
+
+    font-size: 34px;
+
+    margin:
+        10px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffb6d9,
+            #d7a4ff
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.subtitle {
+
+    color: #e8bddb;
+
+    font-size: 16px;
+
+    margin-bottom: 35px;
+}
+
+
+.message {
+
+    font-size: 19px;
+
+    line-height: 2.2;
+
+    color: #fff7fb;
+}
+
+
+.line {
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
+    margin:
+        28px 0;
+}
+
+
+.line.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+.highlight {
+
+    font-size: 24px;
+
+    color: #ffb5d4;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 15px
+        rgba(255,120,175,.4);
+}
+
+
+.ending {
+
+    font-size: 22px;
+
+    color: #e3b5ff;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   النهاية السينمائية
+========================= */
+
+#cinematicEnding {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #32162f 0%,
+            #130814 45%,
+            #050307 100%
+        );
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    opacity: 0;
+
+    transition:
+        opacity 4s ease;
+}
+
+
+/* نجوم النهاية */
+
+#cinematicEnding::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.9) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        95px 95px;
+
+    opacity: .5;
+
+    animation:
+        endingStars 12s linear infinite;
+}
+
+
+@keyframes endingStars {
+
+    from {
+        transform:
+            translateY(0);
+    }
+
+    to {
+        transform:
+            translateY(-95px);
+    }
+}
+
+
+.final-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 600px;
+
+    opacity: 0;
+
+    transform:
+        translateY(25px)
+        scale(.94);
+
+    transition:
+        opacity 3s ease,
+        transform 3s ease;
+}
+
+
+.final-content.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+.final-heart {
+
+    font-size: 70px;
+
+    filter:
+        drop-shadow(
+            0 0 30px
+            rgba(255,100,175,.8)
+        );
+
+    animation:
+        heartbeat 1.7s infinite;
+}
+
+
+.final-small {
+
+    margin-top: 25px;
+
+    font-size: 16px;
+
+    color: #cdb1d0;
+
+    letter-spacing: 1px;
+}
+
+
+.final-text {
+
+    margin-top: 20px;
+
+    font-size: 29px;
+
+    line-height: 1.9;
+
+    color: #ffb9d8;
+
+    text-shadow:
+        0 0 25px
+        rgba(255,100,170,.5);
+}
+
+
+.final-sub {
+
+    margin-top: 25px;
+
+    font-size: 17px;
+
+    color: #cbb2d3;
+
+    opacity: .9;
+}
+
+
+/* =========================
+   زر الموسيقى
+========================= */
+
+.music-button {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.1);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    display: none;
+
+    z-index: 200;
+}
+
+
+/* =========================
+   الموبايل
+========================= */
+
+@media (max-width:500px) {
+
+    .welcome-box h1 {
+        font-size: 28px;
+    }
+
+    .welcome-box p {
+        font-size: 16px;
+    }
+
+    .main-heart {
+        font-size: 65px;
+    }
+
+    .card {
+        padding:
+            40px 20px;
+    }
+
+    .card h2 {
+        font-size: 28px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+
+    .highlight {
+        font-size: 21px;
+    }
+
+    .ending {
+        font-size: 19px;
+    }
+
+    .final-text {
+        font-size: 23px;
+    }
+
+    .final-heart {
+        font-size: 60px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- النجوم -->
+
+<div class="stars"></div>
+
+
+<!-- القلوب -->
+
+<div class="heart">🩷</div>
+<div class="heart">💜</div>
+<div class="heart">♡</div>
+<div class="heart">🩷</div>
+<div class="heart">💜</div>
+
+
+<!-- الموسيقى -->
+
+<audio id="music">
+
+    <source
+        src="music.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- =========================
+     الشاشة الأولى
+========================= -->
+
+<section id="welcome">
+
+    <div class="welcome-box">
+
+        <div class="main-heart">
+            🩷
+        </div>
+
+        <h1>
+            عندي حاجة صغيرة ليكي...
+        </h1>
+
+        <p>
+            يمكن هي بسيطة جدًا،
+            <br>
+            بس عملتها مخصوص عشانك.
+        </p>
+
+        <button
+            class="open-button"
+            onclick="openLetter()">
+
+            افتحيها 🩷
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     الرسالة
+========================= -->
+
+<section id="letter">
+
+    <div class="card">
+
+        <div class="small-heart">
+            🩷
+        </div>
+
+        <h2>
+            إلى أميرتي الحلوة
+        </h2>
+
+        <div class="subtitle">
+            شيء بسيط من قلبي إليكِ...
+        </div>
+
+
+        <div class="message">
+
+
+            <p
+                class="line highlight"
+                id="line1">
+
+                بعشقكك كثيرر يروحيي 🩷
+
+            </p>
+
+
+            <p
+                class="line"
+                id="line2">
+
+                بحبك أكثر مما تتخيلي،
+                <br>
+                وبمووت فيكي يعيونيي.
+
+            </p>
+
+
+            <p
+                class="line"
+                id="line3">
+
+                بحب كل شيء فيكي،
+                <br>
+                وأحب كل تفاصيلك،
+                <br>
+                وأحبك كلك.
+
+            </p>
+
+
+            <p
+                class="line"
+                id="line4">
+
+                بهتم فيكي كثيررر،
+                <br>
+                وتهميني كثيررر.
+
+            </p>
+
+
+            <p
+                class="line"
+                id="line5">
+
+                ذا شيء بسيط،
+                بس منشان يثبت حبي وعشقي لك،
+                <br>
+                وإني بمووت فيكي.
+
+            </p>
+
+
+            <p
+                class="line"
+                id="line6">
+
+                أتمنى يعجبك يا أميرتيي 🩷
+
+            </p>
+
+
+            <p
+                class="line ending"
+                id="line7">
+
+                إن شاء الله نكمل حياتنا
+                <br>
+                مع بعض لآخر العمر.
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     النهاية السينمائية
+========================= -->
+
+<div id="cinematicEnding">
+
+    <div class="final-content">
+
+        <div class="final-heart">
+            🩷
+        </div>
+
+        <div class="final-small">
+            وفي النهاية...
+        </div>
+
+        <div class="final-text">
+            بحبك يروحيي 🩷🩷
+        </div>
+
+        <div class="final-sub">
+            وإن شاء الله تفضلي دايمًا أميرتي.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- زر الموسيقى -->
+
+<button
+    id="musicButton"
+    class="music-button"
+    onclick="toggleMusic()">
+
+    🎵
+
+</button>
+
+
+<script>
+
+
+const music =
+    document.getElementById("music");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+/* =========================
+   فتح الرسالة
+========================= */
+
+function openLetter() {
+
+
+    const startTime = 43;
+
+    const endTime = 60;
+
+
+    music.currentTime =
+        startTime;
+
+
+    music.play().catch(function() {
+
+        console.log(
+            "Music needs permission."
+        );
+
+    });
+
+
+    const welcome =
+        document.getElementById("welcome");
+
+    const letter =
+        document.getElementById("letter");
+
+
+    welcome.style.opacity = "0";
+
+    welcome.style.transform =
+        "scale(.95)";
+
+
+    setTimeout(function() {
+
+
+        welcome.style.display =
+            "none";
+
+
+        letter.style.display =
+            "flex";
+
+
+        musicButton.style.display =
+            "block";
+
+
+        setTimeout(function() {
+
+            letter.style.opacity =
+                "1";
+
+        }, 100);
+
+
+        /*
+         ظهور الكلام تدريجيًا
+        */
+
+        setTimeout(function() {
+            showLine("line1");
+        }, 700);
+
+
+        setTimeout(function() {
+            showLine("line2");
+        }, 2600);
+
+
+        setTimeout(function() {
+            showLine("line3");
+        }, 4700);
+
+
+        setTimeout(function() {
+            showLine("line4");
+        }, 6900);
+
+
+        setTimeout(function() {
+            showLine("line5");
+        }, 8900);
+
+
+        setTimeout(function() {
+            showLine("line6");
+        }, 10900);
+
+
+        setTimeout(function() {
+            showLine("line7");
+        }, 12500);
+
+
+    }, 1000);
+
+
+    /*
+     مراقبة نهاية مقطع الأغنية
+    */
+
+    const checkTime =
+        setInterval(function() {
+
+
+            if (
+                music.currentTime >= endTime
+            ) {
+
+
+                music.pause();
+
+
+                clearInterval(checkTime);
+
+
+                /*
+                 نبدأ النهاية السينمائية
+                */
+
+                startCinematicEnding();
+
+            }
+
+
+        }, 100);
+
+}
+
+
+/* =========================
+   إظهار الجمل
+========================= */
+
+function showLine(id) {
+
+    const element =
+        document.getElementById(id);
+
+    element.classList.add("show");
+
+}
+
+
+/* =========================
+   النهاية السينمائية
+========================= */
+
+function startCinematicEnding() {
+
+
+    const letter =
+        document.getElementById("letter");
+
+
+    const ending =
+        document.getElementById(
+            "cinematicEnding"
+        );
+
+
+    /*
+     نهدّي الرسالة
+    */
+
+    letter.style.opacity =
+        "0";
+
+
+    /*
+     نهدّي النجوم والقلوب
+    */
+
+    document.querySelector(
+        ".stars"
+    ).style.opacity = ".7";
+
+
+    document.querySelectorAll(
+        ".heart"
+    ).forEach(function(heart) {
+
+        heart.style.opacity = ".25";
+
+    });
+
+
+    /*
+     نخفي زر الموسيقى
+    */
+
+    musicButton.style.display =
+        "none";
+
+
+    /*
+     بعد شوية نعرض شاشة النهاية
+    */
+
+    setTimeout(function() {
+
+
+        letter.style.display =
+            "none";
+
+
+        ending.style.display =
+            "flex";
+
+
+        /*
+         بداية الـ fade
+        */
+
+        setTimeout(function() {
+
+            ending.style.opacity =
+                "1";
+
+
+        }, 100);
+
+
+        /*
+         ظهور الكلام بعد هدوء الشاشة
+        */
+
+        setTimeout(function() {
+
+
+            const finalContent =
+                document.querySelector(
+                    ".final-content"
+                );
+
+
+            finalContent.classList.add(
+                "show"
+            );
+
+
+        }, 2200);
+
+
+    }, 3000);
+
+}
+
+
+/* =========================
+   زر الموسيقى
+========================= */
+
+function toggleMusic() {
+
+
+    if (music.paused) {
+
+
+        if (
+            music.currentTime >= 60 ||
+            music.currentTime < 43
+        ) {
+
+            music.currentTime =
+                43;
+
+        }
+
+
+        music.play();
+
+
+        musicButton.innerHTML =
+            "🎵";
+
+
+    } else {
+
+
+        music.pause();
+
+
+        musicButton.innerHTML =
+            "🔇";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
